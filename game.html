@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>game</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/game.js" defer></script>
+  <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css" />
+  <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css" />
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- TOP: Partie en cours + Joueurs côte à côte -->
+    <div class="game-top">
+      <div class="card">
+        <h2>Partie en cours</h2>
+        <div class="actions">
+          <a class="btn small" href="index.html">← Accueil</a>
+          <a class="btn small" href="setup.html">Relancer</a>
+          <button class="btn small" id="clearBtn" type="button">Supprimer sauvegarde</button>
+        </div>
+      </div>
+
+      <div class="card" id="stateView">
+        <p id="stateNoSave" class="muted" hidden>
+          Aucune partie sauvegardée. Va dans “Lancer une partie”.
+        </p>
+
+        <div id="statePanel" hidden>
+          <h3 class="h3-tight mb10">Joueurs</h3>
+          <div id="playersList"></div>
+        </div>
+
+        <template id="tpl-player-state">
+          <div class="card player-state mb10">
+            <div>
+              <strong class="p-name"></strong>
+              <span class="muted p-index"></span>
+            </div>
+            <div class="muted p-char"></div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <!-- Tour en cours -->
+    <div class="card" id="turnView">
+      <div id="noSave" class="muted" hidden>Aucune partie sauvegardée.</div>
+
+      <div id="turnPanel" hidden>
+        <h2 class="h2-tight">Tour en cours</h2>
+
+        <div class="pill-row">
+          <div class="pill">Round <strong id="roundValue">1</strong></div>
+          <div class="pill"><strong id="actorLabel"></strong></div>
+        </div>
+
+        <div id="eventCard" class="card card-inner mt10" hidden>
+          <div class="muted">Événement</div>
+          <div><strong id="eventTitle"></strong></div>
+          <div class="muted" id="eventDesc"></div>
+        </div>
+
+        <div id="playerActionsCard" class="card card-inner mt10" hidden>
+          <div class="muted">Actions du joueur</div>
+
+          <div class="hr"></div>
+
+          <div class="pill-row">
+            <div class="pill">HP: <strong id="statHp">0</strong></div>
+            <div class="pill">Speed: <strong id="statSpeed">0</strong></div>
+            <div class="pill">Force: <strong id="statForce">0</strong></div>
+            <div class="pill">Magic: <strong id="statMagic">0</strong></div>
+            <div class="pill">Portée: <strong id="statRange">0</strong></div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="form-grid">
+            <div class="form-block">
+              <label>Modifier une stat</label>
+              <select id="statKey">
+                <option value="hp">HP</option>
+                <option value="speed">Speed</option>
+                <option value="force">Force</option>
+                <option value="magic">Magic</option>
+                <option value="range">Portée</option>
+              </select>
+              <div class="actions mt8">
+                <button class="btn" id="statMinus" type="button">-</button>
+                <button class="btn" id="statPlus" type="button">+</button>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label>Attaquer un monstre</label>
+              <select id="monsterSelect"></select>
+
+              <label class="mt8">Score du dé</label>
+              <input id="attackScore" type="number" min="0" placeholder="Ex: 7" />
+
+              <div class="actions mt8">
+                <button class="btn" id="attackBtn" type="button">Attaquer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="actions">
+          <button class="btn primary" id="endTurnBtn" type="button"></button>
+        </div>
+      </div>
+    </div>
+
+    <template id="tpl-monster-option">
+      <option></option>
+    </template>
+
+  </main>
+</body>
+</html>

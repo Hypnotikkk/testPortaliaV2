@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>perso</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/characters.js" defer></script>
+  <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css">
+  <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css">
+  <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css">
+</head>
+<body>
+  <main class="container">
+    <div class="row">
+      <div class="card">
+        <h2>Fiches personnages</h2>
+        <p class="muted m0">Clique sur un personnage pour afficher sa fiche.</p>
+        <div class="actions">
+          <a class="btn small" href="index.html">← Accueil</a>
+          <a class="btn small primary" href="setup.html">Lancer une partie</a>
+        </div>
+      </div>
+
+      <div class="card" id="details">
+        <div class="muted">Sélectionne un personnage…</div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+    <section class="gallery" id="gallery"></section>
+
+    <template id="tpl-char-card">
+      <button type="button" class="card char-card">
+        <div class="char-card__top">
+          <div class="char-card__meta">
+            <div class="char-name"></div>
+            <div class="muted char-sub"></div>
+          </div>
+          <img class="char-img" alt="">
+        </div>
+        <div class="hr"></div>
+        <div class="muted char-power"></div>
+      </button>
+    </template>
+
+    <template id="tpl-char-details">
+      <div class="char-details">
+        <h3 class="char-details__title"></h3>
+
+        <div class="char-details__pills">
+          <div class="pill char-role"></div>
+          <div class="pill char-difficulty"></div>
+        </div>
+
+        <div class="hr"></div>
+
+        <p class="char-details__power"><strong>Pouvoir :</strong> <span class="char-power"></span></p>
+        <p class="muted char-bio"></p>
+
+        <div class="card card-inner">
+          <div><strong>Stats</strong></div>
+          <div class="muted char-stats"></div>
+        </div>
+      </div>
+    </template>
+
+  </main>
+</body>
+</html>
